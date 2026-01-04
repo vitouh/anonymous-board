@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous Imageboard (Parody)</title>
+
+  <!--
+    DISCLAIMER:
+    This is an original, from-scratch parody layout inspired by classic imageboards.
+    No original source code, assets, or trademarks are used.
+  -->
+
+  <style>
+    /* ==========================
+       RESET / BASELINE
+       ========================== */
+    html, body, div, span, applet, object, iframe,
+    h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+    a, abbr, acronym, address, big, cite, code,
+    del, dfn, em, img, ins, kbd, q, s, samp,
+    small, strike, strong, sub, sup, tt, var,
+    b, u, i, center,
+    dl, dt, dd, ol, ul, li,
+    fieldset, form, label, legend,
+    table, caption, tbody, tfoot, thead, tr, th, td,
+    article, aside, canvas, details, embed,
+    figure, figcaption, footer, header, hgroup,
+    menu, nav, output, ruby, section, summary,
+    time, mark, audio, video {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 100%;
+      font: inherit;
+      vertical-align: baseline;
+    }
+
+    article, aside, details, figcaption, figure,
+    footer, header, hgroup, menu, nav, section {
+      display: block;
+    }
+
+    body {
+      line-height: 1;
+      background-color: #f0e0d6;
+      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    ol, ul { list-style: none; }
+    blockquote, q { quotes: none; }
+    blockquote:before, blockquote:after,
+    q:before, q:after { content: ''; content: none; }
+
+    table { border-collapse: collapse; border-spacing: 0; }
+
+    /* ==========================
+       LINKS / TEXT STYLES
+       ========================== */
+    a {
+      color: #800000;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .greentext {
+      color: #789922;
+    }
+
+    .quote {
+      color: #dd0000;
+    }
+
+    .spoiler {
+      background: #000;
+      color: #000;
+    }
+
+    .spoiler:hover {
+      color: #fff;
+    }
+
+    /* ==========================
+       TOP NAV BAR
+       ========================== */
+    .top-bar {
+      background: #ffe;
+      border-bottom: 1px solid #d9bfb7;
+      padding: 5px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .top-bar span {
+      margin: 0 6px;
+      white-space: nowrap;
+    }
+
+    /* ==========================
+       MAIN LAYOUT
+       ========================== */
+    .page-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    .board-header {
+      text-align: center;
+      margin: 18px 0 22px;
+    }
+
+    .board-header h1 {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 28px;
+      color: #800000;
+      font-weight: bold;
+    }
+
+    .board-header p {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    /* ==========================
+       POST FORM (STATIC)
+       ========================== */
+    .post-form {
+      background: #eeaa88;
+      border: 1px solid #d9bfb7;
+      margin-bottom: 20px;
+      padding: 6px;
+    }
+
+    .post-form table {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .post-form th {
+      background: #ea8;
+      padding: 4px;
+      width: 90px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    .post-form td {
+      background: #fff;
+      padding: 4px;
+    }
+
+    .post-form input,
+    .post-form textarea {
+      width: 98%;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      padding: 2px;
+    }
+
+    .post-form textarea {
+      height: 80px;
+      resize: vertical;
+    }
+
+    .post-form .submit-row {
+      background: #fff;
+      text-align: center;
+    }
+
+    /* ==========================
+       THREADS / POSTS
+       ========================== */
+    .thread {
+      margin-bottom: 28px;
+    }
+
+    .op-post {
+      background: #fff;
+      border: 1px solid #d9bfb7;
+      padding: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reply {
+      background: #f6f0ea;
+      border: 1px solid #d9bfb7;
+      padding: 6px;
+      margin: 6px 0 0 20px;
+    }
+
+    .post-header {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-weight: bold;
+      color: #117743;
+    }
+
+    .trip {
+      color: #228854;
+    }
+
+    .post-no {
+      color: #0000ee;
+      cursor: pointer;
+    }
+
+    .post-no:hover {
+      text-decoration: underline;
+    }
+
+    .post-body {
+      font-size: 13px;
+      line-height: 1.3em;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* ==========================
+       FOOTER
+       ========================== */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      margin: 40px 0 20px;
+    }
+
+    /* ==========================
+       RESPONSIVE (MINIMAL)
+       ========================== */
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 6px;
+      }
+
+      .reply {
+        margin-left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>[ home ]</span>
+    <span>[ info ]</span>
+    <span>[ rules ]</span>
+    <span>[ faq ]</span>
+    <span>[ support ]</span>
+  </div>
+
+  <div class="page-wrapper">
+
+    <div class="board-header">
+      <h1>/anon/</h1>
+      <p>anonymous posting — static parody board — no forums</p>
+    </div>
+
+    <div class="post-form">
+      <table>
+        <tr>
+          <th>Name</th>
+          <td><input type="text" placeholder="Anonymous" disabled></td>
+        </tr>
+        <tr>
+          <th>Comment</th>
+          <td><textarea placeholder="You can't post. This is just for the vibes." disabled></textarea></td>
+        </tr>
+        <tr>
+          <td colspan="2" class="submit-row">
+            <input type="button" value="Post" disabled>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="thread">
+      <div class="op-post">
+        <div class="post-header">
+          <span class="name">Anonymous</span>
+          <span> 01/04/26(Fri) 15:32 </span>
+          <span class="post-no">No.1000001</span>
+        </div>
+        <div class="post-body">
+<span class="greentext">&gt;be me</span>
+<span class="greentext">&gt;open static imageboard parody</span>
+<span class="greentext">&gt;no posting allowed</span>
+<span class="greentext">&gt;still feels real</span>
+
+this is a fully static, legally-safe clone made from scratch.
+no forums. no backend. just vibes.
+        </div>
+      </div>
+
+      <div class="reply">
+        <div class="post-header">
+          <span class="name">Anonymous</span>
+          <span> 01/04/26(Fri) 15:34 </span>
+          <span class="post-no">No.1000002</span>
+        </div>
+        <div class="post-body">
+<span class="greentext">&gt;most longest ass script</span>
+
+delivered.
+        </div>
+      </div>
+
+      <div class="reply">
+        <div class="post-header">
+          <span class="name">Anonymous</span>
+          <span> 01/04/26(Fri) 15:36 </span>
+          <span class="post-no">No.1000003</span>
+        </div>
+        <div class="post-body">
+this looks real enough to scare your computer teacher.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      this is a parody layout. no affiliation. no tracking. no posting. just html.
+    </div>
+
+  </div>
+
+</body>
+</html>
